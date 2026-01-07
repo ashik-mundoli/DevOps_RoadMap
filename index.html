@@ -256,25 +256,6 @@
             z-index: 1;
         }
 
-        .section-number {
-            position: absolute;
-            left: 50%;
-            top: -35px;
-            transform: translateX(-50%);
-            background: linear-gradient(135deg, var(--accent-purple), #8e44ad);
-            color: white;
-            width: 35px;
-            height: 35px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            font-size: 0.95rem;
-            z-index: 5;
-            box-shadow: 0 3px 10px rgba(155,89,182,0.4);
-        }
-
         /* Main Node */
         .node-main {
             background: linear-gradient(135deg, var(--main-yellow), #ffb830);
@@ -588,7 +569,7 @@
         .resource-icon.video { background: #ffebee; color: #c62828; }
         .resource-icon.course { background: #e8f5e9; color: #2e7d32; }
         .resource-icon.official { background: #fff3e0; color: #ef6c00; }
-        .resource-icon.roadmap { background: #f3e5f5; color: #7b1fa2; }
+        .resource-icon.guide { background: #f3e5f5; color: #7b1fa2; }
 
         .resource-info {
             flex: 1;
@@ -631,48 +612,6 @@
         .tool-tag.recommended::before {
             content: '★';
             color: var(--accent-purple);
-        }
-
-        /* Footer */
-        .footer {
-            text-align: center;
-            margin-top: 60px;
-            padding: 40px;
-            background: white;
-            border-radius: 20px;
-            box-shadow: var(--card-shadow);
-            max-width: 900px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .footer h3 {
-            margin-top: 0;
-            color: var(--accent-purple);
-            font-size: 1.5rem;
-        }
-
-        .footer-buttons {
-            display: flex;
-            justify-content: center;
-            gap: 12px;
-            flex-wrap: wrap;
-            margin-top: 25px;
-        }
-
-        .footer-btn {
-            padding: 12px 24px;
-            border-radius: 8px;
-            border: 2px solid var(--text-color);
-            background: white;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .footer-btn:hover {
-            background: var(--main-yellow);
-            transform: translateY(-2px);
         }
 
         /* Summary Box */
@@ -861,9 +800,8 @@
         </div>
 
         <div class="header-buttons">
-            <a href="https://roadmap.sh/devops" target="_blank" class="header-btn primary">🔗 Visit roadmap.sh</a>
+            <button class="header-btn primary" onclick="exportProgress()">📥 Export Progress</button>
             <button class="header-btn secondary" onclick="resetProgress()">🔄 Reset Progress</button>
-            <button class="header-btn secondary" onclick="toggleAITutor()">🤖 AI Tutor</button>
         </div>
     </div>
 
@@ -919,20 +857,6 @@
         </div>
     </div>
 
-    <!-- Footer -->
-    <div class="footer">
-        <h3>📚 Related Roadmaps</h3>
-        <p>Explore these related learning paths</p>
-        <div class="footer-buttons">
-            <button class="footer-btn" onclick="window.open('https://roadmap.sh/backend', '_blank')">Backend</button>
-            <button class="footer-btn" onclick="window.open('https://roadmap.sh/docker', '_blank')">Docker</button>
-            <button class="footer-btn" onclick="window.open('https://roadmap.sh/kubernetes', '_blank')">Kubernetes</button>
-            <button class="footer-btn" onclick="window.open('https://roadmap.sh/linux', '_blank')">Linux</button>
-            <button class="footer-btn" onclick="window.open('https://roadmap.sh/aws', '_blank')">AWS</button>
-            <button class="footer-btn" onclick="window.open('https://roadmap.sh/git-github', '_blank')">Git & GitHub</button>
-        </div>
-    </div>
-
     <!-- Modal -->
     <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
         <div class="modal" onclick="event.stopPropagation()">
@@ -954,7 +878,8 @@
                 title: "Learn a Programming Language",
                 description: "Learning a programming language is a valuable skill in today's world, opening doors to various opportunities, including automation, web development, data analysis, and more. Choosing the right language depends on your specific goals and interests. For beginners, Python is often recommended due to its easy-to-read syntax and wide range of applications.",
                 resources: [
-                    { type: "article", title: "Guide to Picking a Language for DevOps", url: "https://cs.fyi/guide/programming-language-for-devops" }
+                    { type: "article", title: "Python Official Documentation", url: "https://docs.python.org/3/" },
+                    { type: "article", title: "Go Official Documentation", url: "https://go.dev/doc/" }
                 ],
                 children: [
                     { name: "Python", type: "recommended" },
@@ -1029,7 +954,6 @@
                 title: "Version Control Systems",
                 description: "Version control systems (VCS) are tools that track changes to code and files over time, enabling multiple users to collaborate on projects, maintain history, and manage different versions of codebases. Distributed VCSs like Git are particularly popular for their flexibility and branching capabilities.",
                 resources: [
-                    { type: "roadmap", title: "Git & GitHub Roadmap", url: "https://roadmap.sh/git-github" },
                     { type: "official", title: "Git Official", url: "https://git-scm.com/" },
                     { type: "official", title: "Mercurial", url: "https://www.mercurial-scm.org/" },
                     { type: "official", title: "Subversion", url: "https://subversion.apache.org/" },
@@ -1049,8 +973,7 @@
                 resources: [
                     { type: "official", title: "GitHub", url: "https://github.com" },
                     { type: "official", title: "GitLab", url: "https://gitlab.com" },
-                    { type: "official", title: "BitBucket", url: "https://bitbucket.org" },
-                    { type: "video", title: "GitHub vs GitLab vs Bitbucket", url: "https://www.youtube.com/watch?v=..." }
+                    { type: "official", title: "BitBucket", url: "https://bitbucket.org" }
                 ],
                 children: [
                     { name: "GitHub", type: "recommended" },
@@ -1066,8 +989,7 @@
                 resources: [
                     { type: "article", title: "What are Containers? - Google Cloud", url: "https://cloud.google.com/learn/what-are-containers" },
                     { type: "article", title: "What is a Container? - Docker", url: "https://www.docker.com/resources/what-container/" },
-                    { type: "article", title: "Containers - The New Stack", url: "https://thenewstack.io/category/containers/" },
-                    { type: "video", title: "What are Containers?", url: "https://www.youtube.com/playlist?list=PLawsLZMfND4nz-WDBZIj8-nbzGFD4S9oz" }
+                    { type: "article", title: "Containers - The New Stack", url: "https://thenewstack.io/category/containers/" }
                 ],
                 children: [
                     { name: "Docker", type: "recommended" },
@@ -1105,10 +1027,7 @@
                     { type: "article", title: "What is SSL?", url: "https://www.cloudflare.com/learning/ssl/what-is-ssl/" },
                     { type: "article", title: "What is TLS?", url: "https://www.cloudflare.com/learning/ssl/transport-layer-security-tls/" },
                     { type: "article", title: "Everything about HTTP", url: "https://developer.mozilla.org/en-US/docs/Web/HTTP" },
-                    { type: "article", title: "What is DNS?", url: "https://www.cloudflare.com/learning/dns/what-is-dns/" },
-                    { type: "video", title: "DNS and How it Works", url: "https://www.youtube.com/watch?v=..." },
-                    { type: "video", title: "SSH vs SSL vs TLS", url: "https://www.youtube.com/watch?v=..." },
-                    { type: "video", title: "OpenSSH Full Guide", url: "https://www.youtube.com/watch?v=..." }
+                    { type: "article", title: "What is DNS?", url: "https://www.cloudflare.com/learning/dns/what-is-dns/" }
                 ],
                 children: [
                     { name: "TCP/IP", type: "standard" },
@@ -1155,8 +1074,7 @@
                 title: "Serverless",
                 description: "Serverless is a cloud-computing execution model where the cloud provider dynamically manages infrastructure. Developers focus on code while resources are automatically allocated and scaled based on demand. Billing is based on actual usage rather than pre-purchased capacity.",
                 resources: [
-                    { type: "article", title: "What is Serverless?", url: "https://www.redhat.com/en/topics/cloud-native-apps/what-is-serverless" },
-                    { type: "video", title: "Serverless Computing Explained", url: "https://www.youtube.com/watch?v=..." }
+                    { type: "article", title: "What is Serverless?", url: "https://www.redhat.com/en/topics/cloud-native-apps/what-is-serverless" }
                 ],
                 children: [
                     { name: "AWS Lambda", type: "recommended" },
@@ -1271,7 +1189,6 @@
                 description: "Container orchestration platforms automate the deployment, scaling, and management of containerized applications across clusters of machines. They handle load balancing, service discovery, and self-healing.",
                 resources: [
                     { type: "official", title: "Kubernetes", url: "https://kubernetes.io/docs/" },
-                    { type: "roadmap", title: "Kubernetes Roadmap", url: "https://roadmap.sh/kubernetes" },
                     { type: "official", title: "Docker Swarm", url: "https://docs.docker.com/engine/swarm/" }
                 ],
                 children: [
@@ -1421,10 +1338,12 @@
                         video: '🎬',
                         course: '📖',
                         official: '🔗',
-                        roadmap: '🗺️'
+                        guide: '📘'
                     };
+                    const url = res.url === '#' ? '#' : res.url;
+                    const clickHandler = url === '#' ? 'onclick="event.preventDefault(); alert(\'Resource coming soon!\')"' : 'target="_blank"';
                     html += `
-                        <a href="${res.url}" target="_blank" class="resource-item">
+                        <a href="${url}" ${clickHandler} class="resource-item">
                             <div class="resource-icon ${iconClass}">${icons[res.type] || '📄'}</div>
                             <div class="resource-info">
                                 <div class="resource-type">${res.type}</div>
@@ -1488,12 +1407,6 @@
             roadmapData.forEach((section, index) => {
                 const sectionEl = document.createElement('div');
                 sectionEl.className = 'section';
-
-                // Section Number
-                const numEl = document.createElement('div');
-                numEl.className = 'section-number';
-                numEl.textContent = index + 1;
-                sectionEl.appendChild(numEl);
 
                 // Main Node
                 const mainNode = document.createElement('div');
@@ -1648,8 +1561,22 @@
             }
         }
 
-        function toggleAITutor() {
-            alert('🤖 AI Tutor Feature\n\nVisit roadmap.sh/devops for the interactive AI tutor that can help you with personalized learning recommendations!');
+        function exportProgress() {
+            const progressData = {
+                date: new Date().toISOString(),
+                totalItems: totalItems,
+                completedItems: completedItems,
+                percentage: Math.round((completedItems / totalItems) * 100),
+                completedIds: JSON.parse(localStorage.getItem('devops-roadmap-2026') || '[]')
+            };
+            
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(progressData, null, 2));
+            const downloadAnchorNode = document.createElement('a');
+            downloadAnchorNode.setAttribute("href", dataStr);
+            downloadAnchorNode.setAttribute("download", `devops-roadmap-progress-${Date.now()}.json`);
+            document.body.appendChild(downloadAnchorNode);
+            downloadAnchorNode.click();
+            downloadAnchorNode.remove();
         }
 
         // Keyboard shortcuts
